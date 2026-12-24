@@ -141,6 +141,12 @@
         </span>
         <button
           type="button"
+          id="sync-button"
+          onclick="TourSync.toggleSignIn()"
+          class="hidden items-center px-3.5 py-2.5 rounded-xl bg-amberwarm-400 text-stone-950 text-sm font-semibold transition cursor-pointer"
+        ></button>
+        <button
+          type="button"
           onclick="window.print()"
           class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-medium transition cursor-pointer"
           title="Print or Save as PDF"
@@ -164,6 +170,8 @@
       </div>
     </div>
 
+    <p id="sync-message" role="status" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pb-3 text-sm text-amber-200"></p>
+
     <!-- Primary Navigation Tabs (Dynamically Rendered) -->
     <div class="bg-black/20 border-t border-white/15">
       <div id="nav-tabs" class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5">
@@ -184,7 +192,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-stone-500 no-print">
+  <footer id="save-footer" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-stone-500 no-print">
     All checkboxes, pricing estimates, star ratings, custom questions, and tour notes are saved privately in your browser's local storage.
   </footer>
 
@@ -201,6 +209,7 @@
       </div>
       <p class="text-sm text-stone-600 leading-relaxed mb-6">
         This will permanently clear all checked boxes, pricing entries, star ratings, custom questions, and written notes for both communities. Consider using <strong>Print / PDF</strong> first if you want to keep a copy.
+        <strong id="reset-shared-note" class="hidden text-red-700">This also clears the shared checklist for both of you.</strong>
       </p>
       <div class="flex items-center justify-end gap-3">
         <button
@@ -776,6 +785,7 @@
       } catch (e) {
         console.error('Could not save checklist state:', e);
       }
+      TourSync.changed();
     }
 
     function showToast(message) {
@@ -1097,6 +1107,7 @@
         console.error(e);
       }
       closeResetModal();
+      saveState();
       render();
       showToast('All tour data has been reset');
     }
@@ -2050,5 +2061,7 @@
     // Initial render on load
     window.addEventListener('DOMContentLoaded', render);
   </script>
+  <script src="firebase-config.js"></script>
+  <script src="sync.js"></script>
 </body>
 </html>
