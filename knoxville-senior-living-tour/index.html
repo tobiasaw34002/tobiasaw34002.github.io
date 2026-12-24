@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knoxville Senior Living Tour Checklist &amp; Comparison</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter for UI legibility & Lora for warm editorial headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFCFA',
+              100: '#FAF8F5',
+              200: '#F2EDE6',
+              300: '#E5DDD2',
+            },
+            forest: {
+              50: '#F1F6F3',
+              100: '#DFECE5',
+              200: '#C0D9CC',
+              500: '#3D6B54',
+              600: '#2D5240',
+              700: '#234032',
+              800: '#1A3025',
+            },
+            amberwarm: {
+              400: '#E0A44B',
+              500: '#C98A2E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1F2923;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Larger custom checkbox styling for easy tapping on mobile */
+    .tour-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      min-width: 1.5rem;
+      border: 2px solid #9CA3AF;
+      border-radius: 0.45rem;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .tour-checkbox:checked {
+      background-color: #2D5240;
+      border-color: #2D5240;
+    }
+    .tour-checkbox:checked::after {
+      content: '';
+      width: 0.4rem;
+      height: 0.75rem;
+      border: solid white;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+    .tour-checkbox:focus-visible {
+      outline: 3px solid #C0D9CC;
+      outline-offset: 2px;
+    }
+
+    /* Star button touch target */
+    .star-btn {
+      transition: transform 0.12s ease;
+    }
+    .star-btn:active {
+      transform: scale(1.2);
+    }
+
+    /* Print styles for clean PDF export */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #D1D5DB !important;
+      }
+      textarea, input {
+        border: 1px solid #D1D5DB !important;
+        resize: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Sticky Top Header with High-Contrast Dark Forest Background -->
+  <header class="bg-forest-800 text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-forest-100">
+          Knoxville Area &bull; Ages 80 &amp; 75
+        </p>
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+          Senior Living Tour Checklist
+        </h1>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span id="save-indicator" class="text-xs text-forest-100 flex items-center gap-1.5 mr-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+          Auto-saved
+        </span>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-medium transition cursor-pointer"
+          title="Print or Save as PDF"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-red-500/25 hover:bg-red-500/40 text-white text-sm font-medium transition cursor-pointer"
+          title="Reset all saved tour data"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Navigation Tabs (Dynamically Rendered) -->
+    <div class="bg-black/20 border-t border-white/15">
+      <div id="nav-tabs" class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Print-only Header -->
+  <div class="hidden print:block max-w-5xl mx-auto px-6 pt-4 pb-2 border-b border-gray-300">
+    <h1 class="font-serif text-2xl font-bold text-gray-900">Knoxville Senior Living Tour Checklist &amp; Notes</h1>
+    <p class="text-sm text-gray-600">Knoxville Area Independent Living &amp; CCRC Comparison &bull; Prepared for Ages 80 &amp; 75</p>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dynamically rendered by JavaScript -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-stone-500 no-print">
+    All checkboxes, pricing estimates, star ratings, custom questions, and tour notes are saved privately in your browser's local storage.
+  </footer>
+
+  <!-- Reset Confirmation Modal (No native confirm() used) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-cream-300">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h2 class="font-serif text-xl font-semibold text-stone-900">Reset All Tour Data?</h2>
+      </div>
+      <p class="text-sm text-stone-600 leading-relaxed mb-6">
+        This will permanently clear all checked boxes, pricing entries, star ratings, custom questions, and written notes for both communities. Consider using <strong>Print / PDF</strong> first if you want to keep a copy.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeResetModal()"
+          class="px-4 py-2.5 rounded-xl border border-stone-300 text-stone-700 text-sm font-medium hover:bg-stone-50 transition cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          onclick="confirmReset()"
+          class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-40 hidden bg-forest-700 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 no-print">
+    <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * DATA & CONFIGURATION
+     * Defines community metadata, shared categories, and facility-specific
+     * questions tailored for an 80- and 75-year-old couple touring Knoxville.
+     *************************************************************************/
+
+    const STORAGE_KEY = 'knoxville_senior_tour_checklist_v1';
+
+    const PRE_TOUR_PREP = [
+      { id: 'prep_website', text: 'Review floor plans & photo gallery on official website' },
+      { id: 'prep_menu', text: 'Check sample menus & activity calendar online' },
+      { id: 'prep_lunch', text: 'Call ahead to schedule tour around lunchtime (ask to dine there)' }
+    ];
+
+    const INCLUDED_AMENITIES = [
+      { id: 'meals', label: 'Daily Meals' },
+      { id: 'utilities', label: 'Utilities' },
+      { id: 'housekeeping', label: 'Housekeeping' },
+      { id: 'laundry', label: 'Laundry' },
+      { id: 'transport', label: 'Transportation' },
+      { id: 'wifi_phone', label: 'Wi-Fi / Phone' }
+    ];
+
+    const COMMUNITIES = {
+      southKnox: {
+        id: 'southKnox',
+        name: 'South Knoxville Senior Living',
+        shortName: 'South Knoxville',
+        area: 'South Knoxville',
+        isCCRC: false,
+        politicalClimate: 'Mixed / Progressive-Leaning (South Knoxville urban wilderness corridor)',
+        address: '3020 Heatherton Way, Knoxville, TN 37920',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=3020+Heatherton+Way+Knoxville+TN+37920',
+        website: 'https://southknoxvilleseniorliving.com/',
+        servicesUrl: 'https://southknoxvilleseniorliving.com/services/',
+        pricingUrl: 'https://southknoxvilleseniorliving.com/pricing/',
+        pricingHint: 'Ballpark reference: Contact for exact quote (area directories estimate ~$3,350–$4,500/mo by unit & care; utilities & phone listed as included).',
+        phone: '(865) 233-6454',
+        phoneHref: 'tel:8652336454',
+        careLevels: 'Independent Living, Assisted Living & Memory Care',
+        vibe: 'Wooded South Knoxville setting near trails & UT Medical Center (~3.5 mi)',
+        keyVerifications: [
+          'How seamlessly an Independent Living couple can add Assisted Living care in the same apartment',
+          'Proximity & shuttle reliability to UT Medical Center and downtown Knoxville',
+          'Exact meal plan options and dietary accommodations in the dining room'
+        ],
+        specificQuestions: [
+          {
+            id: 'sk_spec_1',
+            text: 'If one parent starts in Independent Living and later needs Assisted Living, can they stay together in the same apartment with added care?'
+          },
+          {
+            id: 'sk_spec_2',
+            text: 'How accessible are the outdoor walking paths and wooded grounds for someone using a cane or walker?'
+          },
+          {
+            id: 'sk_spec_3',
+            text: 'How often does community transportation run to UT Medical Center, downtown Knoxville, and nearby grocery stores?'
+          },
+          {
+            id: 'sk_spec_4',
+            text: 'What is the ratio of Independent Living residents to Assisted Living residents right now—does it feel active and social?'
+          },
+          {
+            id: 'sk_spec_5',
+            text: 'Are there 2-bedroom or larger 1-bedroom floor plans currently available, or is there a waitlist?'
+          }
+        ]
+      },
+      parkPlace: {
+        id: 'parkPlace',
+        name: 'Park Place of Fountain City',
+        shortName: 'Park Place (Fountain City)',
+        area: 'North Knoxville',
+        isCCRC: false,
+        politicalClimate: 'Mixed / Moderate (North Knoxville / Fountain City)',
+        address: '5405 Colonial Circle, Knoxville, TN 37918',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=5405+Colonial+Circle+Knoxville+TN+37918',
+        website: 'https://tutera.com/location/park-place-of-fountain-city-senior-living/',
+        servicesUrl: null,
+        pricingUrl: null,
+        pricingHint: 'Ballpark reference: Tutera lists starting around ~$2,850/mo (area directories estimate 1BR ~$3,000+, 2BR ~$4,200+ before second-person fee).',
+        phone: '(865) 687-0033',
+        phoneHref: 'tel:8656870033',
+        careLevels: 'Independent Living (verify current Assisted Living / Memory Care options)',
+        vibe: 'Smaller, neighborhood-style North Knoxville community in Fountain City',
+        keyVerifications: [
+          'Confirm which care levels are currently licensed on-site vs. third-party home health',
+          'Apartment storage space & kitchenettes compared to downsizing from a Tudor cottage',
+          'Parking availability and ease of getting to doctors and North Knoxville errands'
+        ],
+        specificQuestions: [
+          {
+            id: 'pp_spec_1',
+            text: 'Is Park Place currently strictly Independent Living, or are Assisted Living and Memory Care services available on-site?'
+          },
+          {
+            id: 'pp_spec_2',
+            text: 'If one parent needs daily help (medications, bathing, mobility) later, can we bring in third-party in-home caregivers here?'
+          },
+          {
+            id: 'pp_spec_3',
+            text: 'How does the Fountain City neighborhood feel for errands, parks (like Fountain City Park), and driving to downtown or West Knoxville doctors?'
+          },
+          {
+            id: 'pp_spec_4',
+            text: 'Because this is a smaller, homey community, how active is the social calendar—are there regular outings, clubs, and live music?'
+          },
+          {
+            id: 'pp_spec_5',
+            text: 'What are the exact square footages of the 1- and 2-bedroom apartments, and is there extra storage available for keepsakes?'
+          }
+        ]
+      },
+      shannondale: {
+        id: 'shannondale',
+        name: 'Shannondale of Knoxville',
+        shortName: 'Shannondale (CCRC)',
+        area: 'Inner West Knoxville',
+        isCCRC: true,
+        politicalClimate: 'Mixed / Moderate-Leaning (West Hills / Bearden corridor)',
+        address: '801 Vanosdale Rd, Knoxville, TN 37909',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=801+Vanosdale+Rd+Knoxville+TN+37909',
+        website: 'https://shannondaleknoxville.org/',
+        servicesUrl: null,
+        pricingUrl: null,
+        pricingHint: 'CCRC / Life Plan model: Typically involves an upfront entrance/buy-in fee plus monthly fee. Ask for the full residency contract & refund schedule.',
+        phone: '(877) 290-2526',
+        phoneHref: 'tel:8772902526',
+        careLevels: 'CCRC / Life Plan (Independent, Assisted, Memory Care & Skilled Nursing)',
+        vibe: 'Knoxville’s flagship full-continuum campus with Lodge apartments, villas & indoor pool',
+        keyVerifications: [
+          'Exact entrance fee options (refundable vs. declining) and current waitlist times for apartments vs. cottages',
+          'Guaranteed priority access to Assisted Living or Skilled Nursing if one spouse needs care',
+          'Health and financial qualification requirements for ages 80 & 75'
+        ],
+        specificQuestions: [
+          {
+            id: 'sh_spec_1',
+            text: 'What are the current entrance fee options (and refund percentages) for Lodge apartments vs. Buckingham villas/cottages?'
+          },
+          {
+            id: 'sh_spec_2',
+            text: 'How long is the waitlist right now, and what is required to get on the priority list?'
+          },
+          {
+            id: 'sh_spec_3',
+            text: 'If one parent needs Assisted Living or Skilled Nursing on campus, how does the monthly rate change for the couple?'
+          },
+          {
+            id: 'sh_spec_4',
+            text: 'What medical or cognitive screening is required for admission at ages 80 and 75?'
+          },
+          {
+            id: 'sh_spec_5',
+            text: 'How close are the Lodge apartments to the dining rooms, indoor heated pool, and campus walking paths?'
+          }
+        ]
+      },
+      sherrillHills: {
+        id: 'sherrillHills',
+        name: 'Sherrill Hills Retirement Resort',
+        shortName: 'Sherrill Hills',
+        area: 'West Knoxville',
+        isCCRC: false,
+        politicalClimate: 'Moderate-Conservative / Mixed (Cedar Bluff / Moss Grove corridor)',
+        address: '271 Moss Grove Blvd, Knoxville, TN 37922',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=271+Moss+Grove+Blvd+Knoxville+TN+37922',
+        website: 'https://rlcommunities.com/communities/tennessee/sherrill-hills-retirement/',
+        servicesUrl: null,
+        pricingUrl: null,
+        pricingHint: 'Ballpark reference: All-inclusive month-to-month rent with no buy-in (directories estimate ~$3,990–$7,100/mo depending on unit size; 3 meals/day included).',
+        phone: '(865) 622-4059',
+        phoneHref: 'tel:8656224059',
+        careLevels: 'Independent Living Only (3rd-party in-home care allowed)',
+        vibe: 'Resort-style, all-inclusive living with Freedom Dining, full kitchens & 15-mile shuttle',
+        keyVerifications: [
+          'How third-party home health agencies operate in the building if one parent needs daily help later',
+          'Whether all 3 daily meals, utilities, cable, and housekeeping are truly bundled with no hidden fees',
+          'Current availability and waitlist length for 2-bedroom floor plans'
+        ],
+        specificQuestions: [
+          {
+            id: 'sr_spec_1',
+            text: 'Since there is no on-site Assisted Living, which local home health agencies do residents commonly use here?'
+          },
+          {
+            id: 'sr_spec_2',
+            text: 'How does the Signature Freedom Dining program work—are all 3 meals daily and the Chef’s Pantry included in the monthly rent?'
+          },
+          {
+            id: 'sr_spec_3',
+            text: 'What is the second-person monthly fee, and does it include full dining for both parents?'
+          },
+          {
+            id: 'sr_spec_4',
+            text: 'How far in advance do residents need to book the 15-mile scheduled transportation for doctor appointments?'
+          },
+          {
+            id: 'sr_spec_5',
+            text: 'Because it is month-to-month with no buy-in, what have the annual rent adjustments been over the past 3 years?'
+          }
+        ]
+      },
+      parkPlaceWest: {
+        id: 'parkPlaceWest',
+        name: 'Park Place of West Knoxville',
+        shortName: 'Park Place (West)',
+        area: 'West Knox / Farragut',
+        isCCRC: false,
+        politicalClimate: 'Moderately Conservative (Farragut / Kingston Pike corridor)',
+        address: '10914 Kingston Pike, Knoxville, TN 37934',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=10914+Kingston+Pike+Knoxville+TN+37934',
+        website: 'https://tutera.com/location/park-place-of-west-knoxville-senior-living/',
+        servicesUrl: 'https://tutera.com/location/park-place-of-west-knoxville-senior-living/levels-of-care/',
+        pricingUrl: null,
+        pricingHint: 'Ballpark reference: Tutera lists starting around ~$2,800/mo before larger floor plan & second-person fees.',
+        phone: '(865) 675-7050',
+        phoneHref: 'tel:8656757050',
+        careLevels: 'Independent Living & Short-Term Respite',
+        vibe: 'Contemporary, hospitality-focused community along Kingston Pike near Farragut',
+        keyVerifications: [
+          'Compare pricing & apartment sizes against sister community Park Place of Fountain City',
+          'Ask about trial/respite stays so your parents can test-drive living there before committing',
+          'Traffic and drive time on Kingston Pike to their current doctors and friends'
+        ],
+        specificQuestions: [
+          {
+            id: 'pw_spec_1',
+            text: 'Could our parents book a short-term respite/trial stay first to see how they like the dining and community?'
+          },
+          {
+            id: 'pw_spec_2',
+            text: 'How does Park Place of West Knoxville differ in amenities and monthly cost from Park Place of Fountain City?'
+          },
+          {
+            id: 'pw_spec_3',
+            text: 'If one parent eventually needs hands-on daily care, what third-party care options are allowed in the apartments?'
+          },
+          {
+            id: 'pw_spec_4',
+            text: 'How easy is it to pull in and out of Kingston Pike, and do you provide shuttle service to medical offices?'
+          },
+          {
+            id: 'pw_spec_5',
+            text: 'Which utilities, meals, and housekeeping services are included in the starting monthly rate?'
+          }
+        ]
+      },
+      echoRidge: {
+        id: 'echoRidge',
+        name: 'Holiday Echo Ridge',
+        shortName: 'Holiday Echo Ridge',
+        area: 'West Knoxville',
+        isCCRC: false,
+        politicalClimate: 'Moderate-Conservative (Suburban West Knoxville / Gleason Dr)',
+        address: '8458 Gleason Dr, Knoxville, TN 37919',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=8458+Gleason+Dr+Knoxville+TN+37919',
+        website: 'https://www.holidayseniorliving.com/retirement-communities/holiday-echo-ridge-knoxville-tn/',
+        servicesUrl: null,
+        pricingUrl: 'https://www.holidayseniorliving.com/retirement-communities/holiday-echo-ridge-knoxville-tn/faq-and-resources',
+        pricingHint: 'Ballpark reference: Holiday FAQs list ~$2,009–$4,599/mo all-inclusive (meals & basic utilities included; verify second-person fee).',
+        phone: '(865) 769-0111',
+        phoneHref: 'tel:8657690111',
+        careLevels: 'Independent Living (3rd-party in-home care partners available)',
+        vibe: 'Spacious apartments in a convenient West Knoxville spot near Downtown West & West Town',
+        keyVerifications: [
+          'Ask about on-site third-party care providers that already have an office in the building',
+          'Check apartment kitchenettes vs. full kitchens and dining room meal quality',
+          'Verify whether the building has live-in managers or 24/7 front desk coverage'
+        ],
+        specificQuestions: [
+          {
+            id: 'er_spec_1',
+            text: 'Does Holiday Echo Ridge have a preferred third-party home care agency with an office right inside the building?'
+          },
+          {
+            id: 'er_spec_2',
+            text: 'Are all three daily meals included in the monthly rent, and how is dining handled if a resident is under the weather?'
+          },
+          {
+            id: 'er_spec_3',
+            text: 'Is there 24/7 staffed coverage at the front desk, or live-in community managers overnight?'
+          },
+          {
+            id: 'er_spec_4',
+            text: 'What are the exact sizes and monthly rates for 2-bedroom apartments for a couple?'
+          },
+          {
+            id: 'er_spec_5',
+            text: 'How recently were the apartments and common areas updated, and are elevators convenient to available units?'
+          }
+        ]
+      },
+      parkviewWest: {
+        id: 'parkviewWest',
+        name: 'Parkview West Knoxville',
+        shortName: 'Parkview West',
+        area: 'Inner West Knoxville',
+        isCCRC: false,
+        politicalClimate: 'Mixed / Moderate-Leaning (Inner West Knoxville / West Hills)',
+        address: '770 Broome Rd NW, Knoxville, TN 37909',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=770+Broome+Rd+NW+Knoxville+TN+37909',
+        website: 'https://parkviewseniorlivingtn.com/locations/',
+        servicesUrl: null,
+        pricingUrl: null,
+        pricingHint: 'Ballpark reference: Contact for exact monthly quote; ask what meals, utilities, and housekeeping are bundled.',
+        phone: '(865) 357-2288',
+        phoneHref: 'tel:8653572288',
+        careLevels: 'Independent Living',
+        vibe: 'Inner West Knoxville apartments with walk-in showers, large closets & private balconies/patios',
+        keyVerifications: [
+          'Confirm pet policy (some directories list restrictions—verify directly if relevant)',
+          'Verify meal plan structure, housekeeping frequency, and transportation options',
+          'Check walk-in shower layouts and closet space for downsizing from a Tudor cottage'
+        ],
+        specificQuestions: [
+          {
+            id: 'pv_spec_1',
+            text: 'How many meals per day are included in the monthly rate, and what are the dining room hours?'
+          },
+          {
+            id: 'pv_spec_2',
+            text: 'Do all apartments have zero-threshold walk-in showers and private patios or balconies?'
+          },
+          {
+            id: 'pv_spec_3',
+            text: 'What is the current pet policy for residents and visiting family pets?'
+          },
+          {
+            id: 'pv_spec_4',
+            text: 'If one parent needs in-home care or physical therapy down the road, how does Parkview coordinate with outside agencies?'
+          },
+          {
+            id: 'pv_spec_5',
+            text: 'How active is the resident community here, and what regular outings or social clubs are most popular?'
+          }
+        ]
+      },
+      asburyMaryville: {
+        id: 'asburyMaryville',
+        name: 'Asbury Place Maryville',
+        shortName: 'Asbury Place (CCRC)',
+        area: 'Maryville (~25 min south)',
+        isCCRC: true,
+        politicalClimate: 'Strongly Conservative (Maryville / Blount County)',
+        address: '2648 Sevierville Rd, Maryville, TN 37804',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=2648+Sevierville+Rd+Maryville+TN+37804',
+        website: 'https://www.asbury.org/asbury-place-maryville/',
+        servicesUrl: null,
+        pricingUrl: null,
+        pricingHint: 'CCRC / Life Plan model: Ask about entrance fee tiers vs. rental options, plus monthly service fees for apartments or cottages.',
+        phone: '(865) 984-1660',
+        phoneHref: 'tel:8659841660',
+        careLevels: 'CCRC / Life Plan (Independent, Assisted, Memory Care & Skilled Nursing)',
+        vibe: 'Scenic Smoky Mountain foothills campus with walking paths, putting green & woodworking shop',
+        keyVerifications: [
+          'Weigh the ~25-minute drive from Knoxville against the full Life Plan care guarantee',
+          'Compare CCRC entrance fees and monthly rates directly against Shannondale of Knoxville',
+          'Proximity to Blount Memorial Hospital vs. their current Knoxville doctors'
+        ],
+        specificQuestions: [
+          {
+            id: 'as_spec_1',
+            text: 'What are the entrance fee options and monthly fees for apartments vs. freestanding cottages?'
+          },
+          {
+            id: 'as_spec_2',
+            text: 'How does Asbury Place’s Life Plan contract handle a couple when one spouse needs Assisted Living or Skilled Nursing?'
+          },
+          {
+            id: 'as_spec_3',
+            text: 'Is there currently a waitlist for Independent Living cottages or 2-bedroom apartments?'
+          },
+          {
+            id: 'as_spec_4',
+            text: 'Do you offer transportation into Knoxville for specialist appointments at UT Medical Center, or mainly within Maryville?'
+          },
+          {
+            id: 'as_spec_5',
+            text: 'How active are the campus interest groups (woodworking shop, walking clubs, arts, lifelong learning)?'
+          }
+        ]
+      }
+    };
+
+    const COMMUNITY_IDS = Object.keys(COMMUNITIES);
+
+    const SHARED_CATEGORIES = [
+      {
+        id: 'care',
+        title: 'Care Continuum & Couples’ Diverging Needs',
+        subtitle: 'Planning ahead for a 5-year age gap (80 & 75)',
+        questions: [
+          { id: 'care_1', text: 'What happens if one spouse needs daily care or rehab while the other remains fully independent?' },
+          { id: 'care_2', text: 'Is there 24/7 awake staff on-site, and what is the average response time for emergency pull-cords or pendants?' },
+          { id: 'care_3', text: 'What health or mobility changes would require a resident to move out (discharge criteria)?' },
+          { id: 'care_4', text: 'Do you partner with on-site physical therapy, occupational therapy, or visiting primary care physicians?' },
+          { id: 'care_5', text: 'What is the staff turnover rate, and how long have the Executive Director and Nursing/Care Director been here?' }
+        ]
+      },
+      {
+        id: 'pricing',
+        title: 'Pricing, Fees & Lease Terms',
+        subtitle: 'Avoiding surprises after move-in',
+        questions: [
+          { id: 'price_1', text: 'What is the exact monthly base rent, plus the second-person fee for a couple?' },
+          { id: 'price_2', text: 'What is included in base rent (meals, utilities, Wi-Fi, cable, housekeeping, laundry, transportation) vs. billed extra?' },
+          { id: 'price_3', text: 'Is there a one-time community/move-in fee, and is any portion of it refundable?' },
+          { id: 'price_4', text: 'What have the annual rent increases averaged over the past 3 years (typically 4%–7%)?' },
+          { id: 'price_5', text: 'Is the lease month-to-month, and how many days’ notice is required if they need to leave?' }
+        ]
+      },
+      {
+        id: 'living',
+        title: 'Apartments, Safety & Accessibility',
+        subtitle: 'Leaving stairs and Tudor cottage upkeep behind',
+        questions: [
+          { id: 'live_1', text: 'Do bathrooms have zero-threshold walk-in showers, built-in grab bars, and room for a walker or shower bench?' },
+          { id: 'live_2', text: 'Are elevators wide, reliable, and close enough to the available apartments to avoid exhausting hallway walks?' },
+          { id: 'live_3', text: 'Does the apartment have a full kitchen or kitchenette, and is there in-unit laundry or free nearby laundry rooms?' },
+          { id: 'live_4', text: 'Is individual apartment heating/cooling easy to control, and is there good natural light or a balcony/patio?' },
+          { id: 'live_5', text: 'What is the pet policy, guest parking situation, and overnight policy for visiting family?' }
+        ]
+      },
+      {
+        id: 'culture',
+        title: 'Dining, Social Life & Community Vibe',
+        subtitle: 'Gauging daily happiness, inclusivity & political climate',
+        questions: [
+          { id: 'cult_1', text: 'Can we stay for lunch today to taste the food and observe the dining room atmosphere?' },
+          { id: 'cult_2', text: 'Are meal times flexible (open dining hours), and can residents order alternatives if they dislike the daily entrée?' },
+          { id: 'cult_3', text: 'Ask the Activities Director: How would you describe the social culture, resident backgrounds, and how political topics are handled in common areas?' },
+          { id: 'cult_4', text: 'Ask to see this month’s activity calendar: Are there book clubs, current events discussions, arts, or outings that match Mom & Dad’s interests?' },
+          { id: 'cult_5', text: 'How do staff help newcomers—especially couples—get introduced and settled in during the first 30 days?' }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * STATE MANAGEMENT & LOCAL STORAGE
+     *************************************************************************/
+
+    function createDefaultCommunityState() {
+      return {
+        checked: {},         // { [questionId]: boolean }
+        prepChecked: {},     // { [prepId]: boolean }
+        notes: {},           // { [questionId]: string }
+        openNotes: {},       // { [questionId]: boolean }
+        ratings: {},         // { [categoryId]: number (0-5) }
+        collapsed: {},       // { [categoryId]: boolean }
+        customQuestions: [], // [{ id, categoryId, text }]
+        pricing: {
+          unitType: '',
+          baseRent: '',
+          secondPersonFee: '',
+          careAddon: '',
+          otherMonthly: '',
+          moveInFee: '',
+          annualIncrease: '5',
+          included: {}
+        },
+        gutCheck: {
+          pros: '',
+          cons: '',
+          parentsReaction: '',
+          tourDate: ''
+        }
+      };
+    }
+
+    function createDefaultState() {
+      const data = {};
+      COMMUNITY_IDS.forEach(cid => {
+        data[cid] = createDefaultCommunityState();
+      });
+      return {
+        activeTab: 'southKnox',
+        filter: 'all', // 'all' | 'unchecked' | 'notes'
+        compareSelected: [...COMMUNITY_IDS],
+        data
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        const mergedData = {};
+
+        COMMUNITY_IDS.forEach(cid => {
+          const savedComm = parsed.data && parsed.data[cid] ? parsed.data[cid] : {};
+          mergedData[cid] = {
+            ...def.data[cid],
+            ...savedComm,
+            pricing: {
+              ...def.data[cid].pricing,
+              ...(savedComm.pricing || {}),
+              included: {
+                ...(savedComm.pricing && savedComm.pricing.included ? savedComm.pricing.included : {})
+              }
+            },
+            gutCheck: {
+              ...def.data[cid].gutCheck,
+              ...(savedComm.gutCheck || {})
+            }
+          };
+        });
+
+        // If user had an older saved state without compareSelected, include all communities
+        let compareSelected = Array.isArray(parsed.compareSelected)
+          ? parsed.compareSelected.filter(id => COMMUNITY_IDS.includes(id))
+          : [...COMMUNITY_IDS];
+        if (compareSelected.length === 0) compareSelected = [...COMMUNITY_IDS];
+
+        const validActiveTab = parsed.activeTab === 'compare' || COMMUNITY_IDS.includes(parsed.activeTab)
+          ? parsed.activeTab
+          : def.activeTab;
+
+        return {
+          activeTab: validActiveTab,
+          filter: parsed.filter || 'all',
+          compareSelected,
+          data: mergedData
+        };
+      } catch (e) {
+        console.error('Could not load saved checklist state:', e);
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let toastTimeout = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const indicator = document.getElementById('save-indicator');
+        if (indicator) {
+          indicator.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Saved';
+        }
+      } catch (e) {
+        console.error('Could not save checklist state:', e);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    /*************************************************************************
+     * UTILITY & CALCULATION HELPERS
+     *************************************************************************/
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function parseMoney(val) {
+      if (val === '' || val === null || val === undefined) return 0;
+      const num = parseFloat(String(val).replace(/[^0-9.-]/g, ''));
+      return isNaN(num) || num < 0 ? 0 : num;
+    }
+
+    function formatCurrency(num) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      }).format(Math.round(num || 0));
+    }
+
+    function getAllCategoriesForCommunity(commId) {
+      const info = COMMUNITIES[commId];
+      const commState = state.data[commId];
+      const customByCat = {};
+      (commState.customQuestions || []).forEach(q => {
+        if (!customByCat[q.categoryId]) customByCat[q.categoryId] = [];
+        customByCat[q.categoryId].push(q);
+      });
+
+      const cats = SHARED_CATEGORIES.map(cat => ({
+        ...cat,
+        questions: [...cat.questions, ...(customByCat[cat.id] || [])]
+      }));
+
+      cats.push({
+        id: 'specific',
+        title: `${info.shortName} — Specific Questions`,
+        subtitle: 'Tailored to this exact location & care model',
+        questions: [...info.specificQuestions, ...(customByCat['specific'] || [])]
+      });
+
+      return cats;
+    }
+
+    function getProgress(commId) {
+      const cats = getAllCategoriesForCommunity(commId);
+      const commState = state.data[commId];
+      let total = 0;
+      let done = 0;
+      cats.forEach(cat => {
+        cat.questions.forEach(q => {
+          total += 1;
+          if (commState.checked[q.id]) done += 1;
+        });
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { done, total, pct };
+    }
+
+    function getAverageRating(commId) {
+      const ratings = state.data[commId].ratings || {};
+      const vals = Object.values(ratings).filter(v => v > 0);
+      if (vals.length === 0) return null;
+      const avg = vals.reduce((sum, v) => sum + v, 0) / vals.length;
+      return avg.toFixed(1);
+    }
+
+    function calculatePricing(commId) {
+      const p = state.data[commId].pricing || {};
+      const baseRent = parseMoney(p.baseRent);
+      const secondPersonFee = parseMoney(p.secondPersonFee);
+      const careAddon = parseMoney(p.careAddon);
+      const otherMonthly = parseMoney(p.otherMonthly);
+      const moveInFee = parseMoney(p.moveInFee);
+      const annualIncrease = parseMoney(p.annualIncrease);
+
+      const monthlyTotal = baseRent + secondPersonFee + careAddon + otherMonthly;
+      const hasData = monthlyTotal > 0 || moveInFee > 0;
+
+      const r = annualIncrease / 100;
+      const year1Total = (monthlyTotal * 12) + moveInFee;
+      const year2Total = monthlyTotal * (1 + r) * 12;
+      const year3Only = monthlyTotal * Math.pow(1 + r, 2) * 12;
+      const year3Total = year1Total + year2Total + year3Only;
+
+      return {
+        hasData,
+        unitType: p.unitType || '',
+        baseRent,
+        secondPersonFee,
+        careAddon,
+        otherMonthly,
+        monthlyTotal,
+        moveInFee,
+        annualIncrease,
+        year1Total,
+        year3Total
+      };
+    }
+
+    /*************************************************************************
+     * USER INTERACTION HANDLERS
+     *************************************************************************/
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleCompareCommunity(commId) {
+      const idx = state.compareSelected.indexOf(commId);
+      if (idx > -1) {
+        if (state.compareSelected.length === 1) {
+          showToast('Keep at least one community selected');
+          return;
+        }
+        state.compareSelected.splice(idx, 1);
+      } else {
+        state.compareSelected.push(commId);
+      }
+      // Keep original canonical order
+      state.compareSelected = COMMUNITY_IDS.filter(id => state.compareSelected.includes(id));
+      saveState();
+      render();
+    }
+
+    function setComparePreset(preset) {
+      if (preset === 'all') {
+        state.compareSelected = [...COMMUNITY_IDS];
+      } else if (preset === 'ccrc') {
+        state.compareSelected = COMMUNITY_IDS.filter(id => COMMUNITIES[id].isCCRC);
+      } else if (preset === 'rental') {
+        state.compareSelected = COMMUNITY_IDS.filter(id => !COMMUNITIES[id].isCCRC);
+      } else if (preset === 'nearDowntown') {
+        state.compareSelected = ['southKnox', 'parkPlace'];
+      } else if (preset === 'westKnox') {
+        state.compareSelected = ['shannondale', 'sherrillHills', 'parkPlaceWest', 'echoRidge', 'parkviewWest'];
+      }
+      saveState();
+      render();
+    }
+
+    function setFilter(filterMode) {
+      state.filter = filterMode;
+      saveState();
+      render();
+    }
+
+    function toggleCheck(commId, qId) {
+      state.data[commId].checked[qId] = !state.data[commId].checked[qId];
+      saveState();
+      render();
+    }
+
+    function togglePrep(commId, prepId) {
+      if (!state.data[commId].prepChecked) state.data[commId].prepChecked = {};
+      state.data[commId].prepChecked[prepId] = !state.data[commId].prepChecked[prepId];
+      saveState();
+      render();
+    }
+
+    function toggleNoteBox(commId, qId) {
+      state.data[commId].openNotes[qId] = !state.data[commId].openNotes[qId];
+      saveState();
+      render();
+      if (state.data[commId].openNotes[qId]) {
+        const el = document.getElementById(`note-input-${commId}-${qId}`);
+        if (el) el.focus();
+      }
+    }
+
+    function updateNote(commId, qId, value) {
+      state.data[commId].notes[qId] = value;
+      saveState();
+    }
+
+    function setRating(commId, catId, stars) {
+      const current = state.data[commId].ratings[catId] || 0;
+      state.data[commId].ratings[catId] = current === stars ? 0 : stars;
+      saveState();
+      render();
+    }
+
+    function toggleCategory(commId, catId) {
+      state.data[commId].collapsed[catId] = !state.data[commId].collapsed[catId];
+      saveState();
+      render();
+    }
+
+    function setAllCategoriesCollapsed(commId, shouldCollapse) {
+      const cats = getAllCategoriesForCommunity(commId);
+      cats.forEach(c => {
+        state.data[commId].collapsed[c.id] = shouldCollapse;
+      });
+      saveState();
+      render();
+    }
+
+    function updateGutCheck(commId, field, value) {
+      state.data[commId].gutCheck[field] = value;
+      saveState();
+    }
+
+    function updatePricing(commId, field, value) {
+      if (!state.data[commId].pricing) {
+        state.data[commId].pricing = createDefaultCommunityState().pricing;
+      }
+      state.data[commId].pricing[field] = value;
+      saveState();
+      refreshPricingSummary(commId);
+    }
+
+    function toggleIncluded(commId, amenityId) {
+      if (!state.data[commId].pricing) {
+        state.data[commId].pricing = createDefaultCommunityState().pricing;
+      }
+      if (!state.data[commId].pricing.included) {
+        state.data[commId].pricing.included = {};
+      }
+      state.data[commId].pricing.included[amenityId] = !state.data[commId].pricing.included[amenityId];
+      saveState();
+      render();
+    }
+
+    function refreshPricingSummary(commId) {
+      const calc = calculatePricing(commId);
+      const monthlyEl = document.getElementById(`price-monthly-${commId}`);
+      const year1El = document.getElementById(`price-year1-${commId}`);
+      const year3El = document.getElementById(`price-year3-${commId}`);
+      if (monthlyEl) monthlyEl.textContent = calc.hasData ? formatCurrency(calc.monthlyTotal) + '/mo' : '—';
+      if (year1El) year1El.textContent = calc.hasData ? formatCurrency(calc.year1Total) : '—';
+      if (year3El) year3El.textContent = calc.hasData ? formatCurrency(calc.year3Total) : '—';
+    }
+
+    function addCustomQuestion(event, activeCommId) {
+      event.preventDefault();
+      const textInput = document.getElementById(`custom-q-text-${activeCommId}`);
+      const catSelect = document.getElementById(`custom-q-cat-${activeCommId}`);
+      const bothCheckbox = document.getElementById(`custom-q-both-${activeCommId}`);
+
+      const text = textInput ? textInput.value.trim() : '';
+      if (!text) return;
+
+      const categoryId = catSelect ? catSelect.value : 'specific';
+      const addToBoth = bothCheckbox ? bothCheckbox.checked : false;
+      const newId = 'custom_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+
+      if (addToBoth) {
+        COMMUNITY_IDS.forEach(cid => {
+          state.data[cid].customQuestions.push({ id: newId, categoryId, text });
+          state.data[cid].collapsed[categoryId] = false;
+        });
+        showToast(`Added question to all ${COMMUNITY_IDS.length} checklists`);
+      } else {
+        state.data[activeCommId].customQuestions.push({ id: newId, categoryId, text });
+        state.data[activeCommId].collapsed[categoryId] = false;
+        showToast('Custom question added');
+      }
+
+      saveState();
+      render();
+    }
+
+    function deleteCustomQuestion(commId, qId) {
+      state.data[commId].customQuestions = state.data[commId].customQuestions.filter(q => q.id !== qId);
+      delete state.data[commId].checked[qId];
+      delete state.data[commId].notes[qId];
+      delete state.data[commId].openNotes[qId];
+      saveState();
+      render();
+      showToast('Custom question removed');
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmReset() {
+      state = createDefaultState();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        console.error(e);
+      }
+      closeResetModal();
+      render();
+      showToast('All tour data has been reset');
+    }
+
+    /*************************************************************************
+     * RENDERING FUNCTIONS
+     *************************************************************************/
+
+    function renderNav() {
+      const navEl = document.getElementById('nav-tabs');
+      if (!navEl) return;
+
+      const isCompare = state.activeTab === 'compare';
+
+      navEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <!-- Primary Compare All Button -->
+          <button
+            type="button"
+            onclick="switchTab('compare')"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer shrink-0 ${
+              isCompare
+                ? 'bg-amberwarm-400 text-stone-950 shadow-sm'
+                : 'bg-white/15 text-white hover:bg-white/25'
+            }"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+            </svg>
+            <span>Compare All (${COMMUNITY_IDS.length})</span>
+          </button>
+
+          <!-- Mobile Quick Dropdown -->
+          <div class="sm:hidden">
+            <select
+              aria-label="Select a community checklist"
+              onchange="switchTab(this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white text-forest-800 text-sm font-semibold focus:outline-none"
+            >
+              <option value="compare" ${isCompare ? 'selected' : ''}>Side-by-Side Comparison (All ${COMMUNITY_IDS.length})</option>
+              ${COMMUNITY_IDS.map(cid => {
+                const c = COMMUNITIES[cid];
+                const prog = getProgress(cid);
+                return `<option value="${cid}" ${state.activeTab === cid ? 'selected' : ''}>${escapeHtml(c.shortName)} (${prog.done}/${prog.total})</option>`;
+              }).join('')}
+            </select>
+          </div>
+
+          <!-- Desktop / Tablet Scrollable Community Pills -->
+          <div class="hidden sm:flex items-center gap-1.5 overflow-x-auto pb-0.5 flex-1" role="tablist">
+            ${COMMUNITY_IDS.map(cid => {
+              const c = COMMUNITIES[cid];
+              const isActive = state.activeTab === cid;
+              const prog = getProgress(cid);
+              const price = calculatePricing(cid);
+              return `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="${isActive ? 'true' : 'false'}"
+                  onclick="switchTab('${cid}')"
+                  class="px-3 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+                    isActive
+                      ? 'bg-white text-forest-800 shadow-sm'
+                      : 'text-forest-100 hover:bg-white/10'
+                  }"
+                >
+                  <span>${escapeHtml(c.shortName)}</span>
+                  ${prog.done > 0 || price.hasData ? `
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-forest-100 text-forest-800' : 'bg-white/15 text-forest-100'}">
+                      ${prog.done}/${prog.total}
+                    </span>
+                  ` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStarRating(commId, catId, currentVal) {
+      let html = '<div class="flex items-center gap-0.5" title="Rate this category (1 to 5 stars)">';
+      for (let i = 1; i <= 5; i++) {
+        const filled = i <= currentVal;
+        html += `
+          <button
+            type="button"
+            onclick="event.stopPropagation(); setRating('${commId}', '${catId}', ${i})"
+            class="star-btn p-1 text-lg leading-none cursor-pointer focus:outline-none ${filled ? 'text-amberwarm-400' : 'text-stone-300 hover:text-amberwarm-400/70'}"
+            aria-label="Rate ${i} out of 5 stars"
+          >★</button>
+        `;
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function renderCommunityView(commId) {
+      const info = COMMUNITIES[commId];
+      const commState = state.data[commId];
+      const cats = getAllCategoriesForCommunity(commId);
+      const prog = getProgress(commId);
+      const avgRating = getAverageRating(commId);
+      const calc = calculatePricing(commId);
+      const p = commState.pricing || {};
+      const prepDoneCount = PRE_TOUR_PREP.filter(item => commState.prepChecked && commState.prepChecked[item.id]).length;
+
+      return `
+        <!-- Community Overview Header Card -->
+        <section class="bg-white rounded-2xl border border-cream-300 shadow-sm p-5 sm:p-6 mb-6 print-break-inside-avoid">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-forest-50 text-forest-700 text-xs font-semibold">
+                  ${escapeHtml(info.careLevels)}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-cream-200/80 text-stone-700 text-xs font-medium">
+                  ${escapeHtml(info.area)}
+                </span>
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-stone-900">${escapeHtml(info.name)}</h2>
+              <p class="text-sm text-stone-600 mt-1">${escapeHtml(info.address)} &bull; ${escapeHtml(info.phone)}</p>
+              <p class="text-sm text-stone-500 mt-1">${escapeHtml(info.vibe)}</p>
+              <p class="text-xs text-stone-600 mt-1.5">
+                <span class="font-semibold text-stone-700">Neighborhood Political Climate:</span> ${escapeHtml(info.politicalClimate)}
+              </p>
+
+              <!-- Direct Website, Call & Map Links -->
+              <div class="flex flex-wrap items-center gap-2 mt-3.5 no-print">
+                <a
+                  href="${escapeHtml(info.website)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold transition"
+                >
+                  <span>Visit Official Website</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                ${info.servicesUrl ? `
+                  <a
+                    href="${escapeHtml(info.servicesUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 text-xs font-semibold transition"
+                  >
+                    <span>Services &amp; Care Info ↗</span>
+                  </a>
+                ` : ''}
+                <a
+                  href="${escapeHtml(info.phoneHref)}"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-stone-700 border border-cream-300 text-xs font-semibold transition"
+                >
+                  <span>Call ${escapeHtml(info.phone)}</span>
+                </a>
+                <a
+                  href="${escapeHtml(info.mapsUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-stone-700 border border-cream-300 text-xs font-semibold transition"
+                >
+                  <span>View on Map ↗</span>
+                </a>
+              </div>
+              <p class="hidden print:block text-xs text-stone-600 mt-1">Website: ${escapeHtml(info.website)}</p>
+            </div>
+
+            <!-- Tour Date & Rating Summary Box -->
+            <div class="bg-cream-50 border border-cream-200 rounded-xl p-3.5 sm:min-w-[220px] flex flex-col gap-2.5 shrink-0">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Tour Date</label>
+                <input
+                  type="date"
+                  value="${escapeHtml(commState.gutCheck.tourDate || '')}"
+                  oninput="updateGutCheck('${commId}', 'tourDate', this.value)"
+                  class="w-full text-sm rounded-lg border border-cream-300 bg-white px-2.5 py-1.5 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+                />
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-cream-200">
+                <span class="text-xs font-semibold text-stone-600">Avg. Rating</span>
+                <span class="text-sm font-bold text-forest-800">
+                  ${avgRating ? `<span class="text-amberwarm-400">★</span> ${avgRating} / 5` : '<span class="text-stone-400 font-normal">Not rated</span>'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pre-Tour Prep Mini-Checklist -->
+          <div class="mt-4 pt-4 border-t border-cream-200">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-forest-700">Pre-Tour Prep</h3>
+              <span class="text-xs text-stone-500 font-medium">${prepDoneCount} of ${PRE_TOUR_PREP.length} ready</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${PRE_TOUR_PREP.map(item => {
+                const isPrepDone = !!(commState.prepChecked && commState.prepChecked[item.id]);
+                return `
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${isPrepDone ? 'bg-forest-50/70 border-forest-200 text-stone-500 line-through' : 'bg-cream-50 border-cream-200 text-stone-700 hover:bg-cream-100'}">
+                    <input
+                      type="checkbox"
+                      class="tour-checkbox mt-0.5"
+                      ${isPrepDone ? 'checked' : ''}
+                      onchange="togglePrep('${commId}', '${item.id}')"
+                    />
+                    <span class="text-xs leading-snug">${escapeHtml(item.text)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Key Things to Verify -->
+          <div class="mt-4 pt-4 border-t border-cream-200">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-forest-700 mb-2">Key Things to Verify on This Tour</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${info.keyVerifications.map(item => `
+                <li class="flex items-start gap-2 text-xs sm:text-sm text-stone-700 bg-forest-50/60 rounded-xl p-2.5 border border-forest-100">
+                  <span class="text-forest-600 font-bold mt-0.5">&bull;</span>
+                  <span>${escapeHtml(item)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </section>
+
+        <!-- Pricing & Couple's Budget Worksheet -->
+        <section class="bg-white rounded-2xl border border-cream-300 shadow-sm p-5 sm:p-6 mb-6 print-break-inside-avoid">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-stone-900">Pricing &amp; Couple's Budget Worksheet</h3>
+              <p class="text-xs text-stone-500 mt-0.5">${escapeHtml(info.pricingHint)}</p>
+            </div>
+            ${info.pricingUrl ? `
+              <a
+                href="${escapeHtml(info.pricingUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 text-xs font-semibold transition shrink-0 no-print"
+              >
+                <span>Pricing Page ↗</span>
+              </a>
+            ` : ''}
+          </div>
+
+          <!-- Input Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Unit Type Quoted</label>
+              <input
+                type="text"
+                placeholder="e.g., 1BR, 2BR, Villa"
+                value="${escapeHtml(p.unitType || '')}"
+                oninput="updatePricing('${commId}', 'unitType', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Base Monthly Rent ($)</label>
+              <input
+                type="number"
+                min="0"
+                step="50"
+                placeholder="e.g., 3200"
+                value="${escapeHtml(p.baseRent || '')}"
+                oninput="updatePricing('${commId}', 'baseRent', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Second-Person Fee ($/mo)</label>
+              <input
+                type="number"
+                min="0"
+                step="50"
+                placeholder="e.g., 650"
+                value="${escapeHtml(p.secondPersonFee || '')}"
+                oninput="updatePricing('${commId}', 'secondPersonFee', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Care / Support Add-On ($/mo)</label>
+              <input
+                type="number"
+                min="0"
+                step="50"
+                placeholder="e.g., 0 or 800"
+                value="${escapeHtml(p.careAddon || '')}"
+                oninput="updatePricing('${commId}', 'careAddon', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Other Monthly Add-Ons ($)</label>
+              <input
+                type="number"
+                min="0"
+                step="25"
+                placeholder="Parking, pet, meals..."
+                value="${escapeHtml(p.otherMonthly || '')}"
+                oninput="updatePricing('${commId}', 'otherMonthly', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">
+                ${info.isCCRC ? 'Upfront Entrance / Buy-In Fee ($)' : 'One-Time Move-In Fee ($)'}
+              </label>
+              <input
+                type="number"
+                min="0"
+                step="100"
+                placeholder="${info.isCCRC ? 'e.g., 150000' : 'e.g., 2500'}"
+                value="${escapeHtml(p.moveInFee || '')}"
+                oninput="updatePricing('${commId}', 'moveInFee', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Est. Annual Rent Increase (%)</label>
+              <div class="flex items-center gap-2">
+                <input
+                  type="number"
+                  min="0"
+                  max="25"
+                  step="0.5"
+                  placeholder="5"
+                  value="${escapeHtml(p.annualIncrease !== undefined ? p.annualIncrease : '5')}"
+                  oninput="updatePricing('${commId}', 'annualIncrease', this.value)"
+                  class="w-28 text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+                />
+                <span class="text-xs text-stone-500">Used to project 3-year total (typical senior living hikes are 4%–7%/yr).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Included in Base Rent Toggles -->
+          <div class="mb-4">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">Included in Base Monthly Rate (Tap to mark)</span>
+            <div class="flex flex-wrap gap-2">
+              ${INCLUDED_AMENITIES.map(item => {
+                const isInc = !!(p.included && p.included[item.id]);
+                return `
+                  <button
+                    type="button"
+                    onclick="toggleIncluded('${commId}', '${item.id}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                      isInc
+                        ? 'bg-forest-700 text-white border-forest-700'
+                        : 'bg-cream-50 text-stone-600 border-cream-300 hover:bg-cream-100'
+                    }"
+                  >
+                    <span>${isInc ? '✓' : '+'}</span>
+                    <span>${escapeHtml(item.label)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Live Calculated Totals Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-forest-50/80 border border-forest-200 rounded-xl p-3.5">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-forest-700">Est. Monthly Total</div>
+              <div id="price-monthly-${commId}" class="text-xl font-bold text-forest-800 mt-0.5">
+                ${calc.hasData ? formatCurrency(calc.monthlyTotal) + '/mo' : '—'}
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-forest-700">
+                ${info.isCCRC ? 'Year 1 Total (incl. Buy-In)' : 'Year 1 Total (incl. Move-In)'}
+              </div>
+              <div id="price-year1-${commId}" class="text-xl font-bold text-stone-900 mt-0.5">
+                ${calc.hasData ? formatCurrency(calc.year1Total) : '—'}
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-forest-700">Projected 3-Year Total</div>
+              <div id="price-year3-${commId}" class="text-xl font-bold text-stone-900 mt-0.5">
+                ${calc.hasData ? formatCurrency(calc.year3Total) : '—'}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Progress Bar & Filter Controls -->
+        <section class="bg-white rounded-2xl border border-cream-300 shadow-sm p-4 sm:p-5 mb-6 no-print">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <span class="text-sm font-semibold text-stone-800">Tour Questions Progress:</span>
+              <span class="text-sm font-bold text-forest-700 ml-1">${prog.done} / ${prog.total} asked (${prog.pct}%)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                { id: 'all', label: 'All' },
+                { id: 'unchecked', label: 'Unasked' },
+                { id: 'notes', label: 'With Notes' }
+              ].map(f => `
+                <button
+                  type="button"
+                  onclick="setFilter('${f.id}')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    state.filter === f.id
+                      ? 'bg-forest-700 text-white'
+                      : 'bg-cream-100 text-stone-600 hover:bg-cream-200'
+                  }"
+                >${f.label}</button>
+              `).join('')}
+              <span class="text-cream-300 mx-1 hidden sm:inline">|</span>
+              <button
+                type="button"
+                onclick="setAllCategoriesCollapsed('${commId}', false)"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:bg-cream-100 transition cursor-pointer"
+              >Expand All</button>
+              <button
+                type="button"
+                onclick="setAllCategoriesCollapsed('${commId}', true)"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:bg-cream-100 transition cursor-pointer"
+              >Collapse All</button>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden">
+            <div class="h-full bg-forest-600 rounded-full transition-all duration-300" style="width: ${prog.pct}%"></div>
+          </div>
+        </section>
+
+        <!-- Question Categories Accordion -->
+        <div class="space-y-4 mb-6">
+          ${cats.map(cat => {
+            const isCollapsed = !!commState.collapsed[cat.id];
+            const catDone = cat.questions.filter(q => commState.checked[q.id]).length;
+            const visibleQuestions = cat.questions.filter(q => {
+              if (state.filter === 'unchecked') return !commState.checked[q.id];
+              if (state.filter === 'notes') return !!(commState.notes[q.id] && commState.notes[q.id].trim());
+              return true;
+            });
+
+            if (state.filter !== 'all' && visibleQuestions.length === 0) {
+              return '';
+            }
+
+            return `
+              <section class="bg-white rounded-2xl border border-cream-300 shadow-sm overflow-hidden print-break-inside-avoid">
+                <!-- Category Header -->
+                <div
+                  onclick="toggleCategory('${commId}', '${cat.id}')"
+                  class="p-4 sm:p-5 bg-cream-50/70 hover:bg-cream-100/70 transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cream-200"
+                >
+                  <div class="flex items-start gap-3">
+                    <span class="text-forest-700 font-bold text-sm mt-1 transition-transform ${isCollapsed ? '' : 'rotate-90'} no-print">▶</span>
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="font-serif text-lg font-semibold text-stone-900">${escapeHtml(cat.title)}</h3>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-cream-200 text-stone-700">${catDone}/${cat.questions.length}</span>
+                      </div>
+                      <p class="text-xs text-stone-500 mt-0.5">${escapeHtml(cat.subtitle)}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 self-end sm:self-center">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Rate:</span>
+                    ${renderStarRating(commId, cat.id, commState.ratings[cat.id] || 0)}
+                  </div>
+                </div>
+
+                <!-- Questions List -->
+                <div class="${isCollapsed ? 'hidden print:block' : 'block'} divide-y divide-cream-200">
+                  ${visibleQuestions.map(q => {
+                    const isChecked = !!commState.checked[q.id];
+                    const noteVal = commState.notes[q.id] || '';
+                    const hasNote = noteVal.trim().length > 0;
+                    const noteOpen = !!commState.openNotes[q.id] || hasNote;
+                    const isCustom = q.id.startsWith('custom_');
+
+                    return `
+                      <div class="p-4 sm:p-5 transition ${isChecked ? 'bg-forest-50/30' : 'bg-white'}">
+                        <div class="flex items-start gap-3.5">
+                          <input
+                            type="checkbox"
+                            class="tour-checkbox mt-0.5"
+                            ${isChecked ? 'checked' : ''}
+                            onchange="toggleCheck('${commId}', '${q.id}')"
+                            aria-label="Mark question asked"
+                          />
+                          <div class="flex-1 min-w-0">
+                            <p class="text-sm sm:text-base leading-relaxed ${isChecked ? 'text-stone-500 line-through' : 'text-stone-800'}">
+                              ${escapeHtml(q.text)}
+                            </p>
+                            <div class="flex items-center gap-3 mt-2 no-print">
+                              <button
+                                type="button"
+                                onclick="toggleNoteBox('${commId}', '${q.id}')"
+                                class="text-xs font-semibold ${hasNote ? 'text-forest-700' : 'text-stone-500 hover:text-forest-700'} transition cursor-pointer"
+                              >
+                                ${hasNote ? '✎ Edit Note' : '+ Add Note'}
+                              </button>
+                              ${isCustom ? `
+                                <button
+                                  type="button"
+                                  onclick="deleteCustomQuestion('${commId}', '${q.id}')"
+                                  class="text-xs font-medium text-red-500 hover:text-red-700 transition cursor-pointer"
+                                >Remove</button>
+                              ` : ''}
+                            </div>
+
+                            ${noteOpen ? `
+                              <div class="mt-2.5">
+                                <textarea
+                                  id="note-input-${commId}-${q.id}"
+                                  rows="2"
+                                  placeholder="Type what the tour guide said or what you noticed..."
+                                  oninput="updateNote('${commId}', '${q.id}', this.value)"
+                                  class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+                                >${escapeHtml(noteVal)}</textarea>
+                              </div>
+                            ` : ''}
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Add Custom Question Form -->
+        <section class="bg-white rounded-2xl border border-cream-300 shadow-sm p-5 mb-6 no-print">
+          <h3 class="font-serif text-lg font-semibold text-stone-900 mb-3">Add Your Own Question</h3>
+          <form onsubmit="addCustomQuestion(event, '${commId}')" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input
+                id="custom-q-text-${commId}"
+                type="text"
+                required
+                placeholder="e.g., Is there room for Dad's favorite recliner or bookshelves?"
+                class="sm:col-span-2 text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3.5 py-2.5 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              />
+              <select
+                id="custom-q-cat-${commId}"
+                class="text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white px-3 py-2.5 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              >
+                <option value="specific">Facility-Specific</option>
+                ${SHARED_CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-stone-600 cursor-pointer">
+                <input id="custom-q-both-${commId}" type="checkbox" class="rounded border-stone-300 text-forest-700 focus:ring-forest-500" checked />
+                <span>Add this question to all ${COMMUNITY_IDS.length} communities</span>
+              </label>
+              <button
+                type="submit"
+                class="px-4 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-sm font-semibold transition cursor-pointer"
+              >
+                + Add Question
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Overall Gut Check Section -->
+        <section class="bg-white rounded-2xl border border-cream-300 shadow-sm p-5 sm:p-6 print-break-inside-avoid">
+          <h3 class="font-serif text-xl font-semibold text-stone-900 mb-1">Post-Tour Gut Check</h3>
+          <p class="text-xs text-stone-500 mb-4">Jot down quick impressions right after leaving the parking lot while details are fresh.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest-700 mb-1.5">Top Pros / Highlights</label>
+              <textarea
+                rows="4"
+                placeholder="What felt warm, easy, or reassuring?"
+                oninput="updateGutCheck('${commId}', 'pros', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white p-3 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              >${escapeHtml(commState.gutCheck.pros || '')}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-red-700 mb-1.5">Concerns / Red Flags</label>
+              <textarea
+                rows="4"
+                placeholder="Any hidden fees, hallway odors, rushed staff, or tight layouts?"
+                oninput="updateGutCheck('${commId}', 'cons', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white p-3 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              >${escapeHtml(commState.gutCheck.cons || '')}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Mom &amp; Dad's Reaction</label>
+              <textarea
+                rows="4"
+                placeholder="Could they picture themselves living here?"
+                oninput="updateGutCheck('${commId}', 'parentsReaction', this.value)"
+                class="w-full text-sm rounded-xl border border-cream-300 bg-cream-50 focus:bg-white p-3 text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest-500"
+              >${escapeHtml(commState.gutCheck.parentsReaction || '')}</textarea>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderComparisonView() {
+      const selectedIds = state.compareSelected && state.compareSelected.length > 0
+        ? state.compareSelected.filter(id => COMMUNITY_IDS.includes(id))
+        : [...COMMUNITY_IDS];
+
+      const selectedItems = selectedIds.map(id => ({
+        id,
+        info: COMMUNITIES[id],
+        cState: state.data[id],
+        prog: getProgress(id),
+        avg: getAverageRating(id),
+        price: calculatePricing(id)
+      }));
+
+      // Compute lowest & highest 3-year total among communities with pricing data
+      const pricedItems = selectedItems.filter(item => item.price.hasData);
+      let lowest3Yr = null;
+      let highest3Yr = null;
+      if (pricedItems.length >= 2) {
+        lowest3Yr = pricedItems.reduce((min, cur) => cur.price.year3Total < min.price.year3Total ? cur : min, pricedItems[0]);
+        highest3Yr = pricedItems.reduce((max, cur) => cur.price.year3Total > max.price.year3Total ? cur : max, pricedItems[0]);
+      }
+
+      function getRecordedNotes(commId) {
+        const cats = getAllCategoriesForCommunity(commId);
+        const cState = state.data[commId];
+        const list = [];
+        cats.forEach(cat => {
+          cat.questions.forEach(q => {
+            const note = cState.notes[q.id];
+            if (note && note.trim()) {
+              list.push({
+                category: cat.title,
+                question: q.text,
+                note: note.trim()
+              });
+            }
+          });
+        });
+        return list;
+      }
+
+      const itemsWithGutCheck = selectedItems.filter(({ cState }) =>
+        (cState.gutCheck.pros && cState.gutCheck.pros.trim()) ||
+        (cState.gutCheck.cons && cState.gutCheck.cons.trim()) ||
+        (cState.gutCheck.parentsReaction && cState.gutCheck.parentsReaction.trim())
+      );
+
+      const itemsWithNotes = selectedItems
+        .map(item => ({ ...item, notes: getRecordedNotes(item.id) }))
+        .filter(item => item.notes.length > 0);
+
+      return `
+        <div class="space-y-6">
+          <!-- Interactive Filter & Community Selector Bar -->
+          <section class="bg-white rounded-2xl border border-cream-300 shadow-sm p-4 sm:p-5 no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-stone-900">Compare Knoxville Communities</h2>
+                <p class="text-xs text-stone-500 mt-0.5">Toggle communities below to narrow your side-by-side tables (${selectedIds.length} of ${COMMUNITY_IDS.length} shown).</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="setComparePreset('all')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cream-100 hover:bg-cream-200 text-stone-700 transition cursor-pointer">All (${COMMUNITY_IDS.length})</button>
+                <button type="button" onclick="setComparePreset('rental')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cream-100 hover:bg-cream-200 text-stone-700 transition cursor-pointer">Rental IL (6)</button>
+                <button type="button" onclick="setComparePreset('ccrc')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cream-100 hover:bg-cream-200 text-stone-700 transition cursor-pointer">CCRCs (2)</button>
+                <button type="button" onclick="setComparePreset('nearDowntown')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cream-100 hover:bg-cream-200 text-stone-700 transition cursor-pointer">South/North</button>
+                <button type="button" onclick="setComparePreset('westKnox')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cream-100 hover:bg-cream-200 text-stone-700 transition cursor-pointer">West Knox</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${COMMUNITY_IDS.map(cid => {
+                const c = COMMUNITIES[cid];
+                const isSelected = selectedIds.includes(cid);
+                return `
+                  <button
+                    type="button"
+                    onclick="toggleCompareCommunity('${cid}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-forest-700 text-white border-forest-700'
+                        : 'bg-cream-50 text-stone-500 border-cream-300 hover:bg-cream-100'
+                    }"
+                  >
+                    <span>${isSelected ? '✓' : '+'}</span>
+                    <span>${escapeHtml(c.shortName)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Side-by-Side Overview Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${selectedItems.map(({ info, cState, prog, avg, price }) => `
+              <div class="bg-white rounded-2xl border border-cream-300 shadow-sm p-4 sm:p-5 flex flex-col justify-between print-break-inside-avoid">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-1">
+                    <h3 class="font-serif text-lg font-semibold text-stone-900 leading-snug">${escapeHtml(info.name)}</h3>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cream-100 text-forest-800 text-xs font-bold shrink-0">
+                      ${avg ? `<span class="text-amberwarm-400">★</span> ${avg}` : '—'}
+                    </span>
+                  </div>
+                  <p class="text-xs text-stone-500 mb-2">${escapeHtml(info.area)} &bull; ${escapeHtml(info.phone)}</p>
+
+                  <div class="flex flex-wrap gap-1.5 mb-2.5">
+                    <span class="text-[11px] font-semibold text-forest-700 bg-forest-50 px-2 py-0.5 rounded-md">${info.isCCRC ? 'CCRC / Life Plan' : 'Rental IL'}</span>
+                    ${price.hasData ? `
+                      <span class="text-[11px] font-bold text-forest-800 bg-forest-100 px-2 py-0.5 rounded-md">
+                        ${formatCurrency(price.monthlyTotal)}/mo
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <p class="text-xs text-stone-600 mb-2.5 leading-relaxed">
+                    <strong class="text-stone-700">Climate:</strong> ${escapeHtml(info.politicalClimate)}
+                  </p>
+
+                  <div class="flex flex-wrap gap-2 mb-3 no-print">
+                    <a href="${escapeHtml(info.website)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-forest-700 hover:underline">Website ↗</a>
+                    <span class="text-stone-300">&bull;</span>
+                    <a href="${escapeHtml(info.phoneHref)}" class="text-xs font-semibold text-stone-600 hover:underline">Call</a>
+                    <span class="text-stone-300">&bull;</span>
+                    <a href="${escapeHtml(info.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-stone-600 hover:underline">Map ↗</a>
+                  </div>
+
+                  <div class="text-xs text-stone-600 space-y-0.5 pt-2 border-t border-cream-200">
+                    <div><strong>Tour Date:</strong> ${cState.gutCheck.tourDate ? escapeHtml(cState.gutCheck.tourDate) : '<span class="text-stone-400">Not set</span>'}</div>
+                    <div><strong>Checklist:</strong> ${prog.done}/${prog.total} asked (${prog.pct}%)</div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="switchTab('${info.id}')"
+                  class="mt-3.5 w-full py-2 rounded-xl border border-forest-200 text-forest-700 hover:bg-forest-50 text-xs font-semibold transition cursor-pointer no-print"
+                >
+                  Open Checklist &amp; Pricing &rarr;
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Side-by-Side Profile, Care & Pricing Comparison Table -->
+          <section class="bg-white rounded-2xl border border-cream-300 shadow-sm overflow-hidden print-break-inside-avoid">
+            <div class="p-5 border-b border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-lg font-semibold text-stone-900">Side-by-Side Pricing &amp; Feature Comparison</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Scroll horizontally to compare all selected communities. Enter quotes on each community's tab to populate totals.</p>
+              </div>
+              ${lowest3Yr && highest3Yr && lowest3Yr.price.year3Total < highest3Yr.price.year3Total ? `
+                <div class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-forest-50 text-forest-800 border border-forest-200 shrink-0">
+                  Lowest 3-Yr Est.: <strong>${escapeHtml(lowest3Yr.info.shortName)}</strong> (${formatCurrency(lowest3Yr.price.year3Total)})
+                </div>
+              ` : ''}
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+                <thead>
+                  <tr class="bg-cream-100 text-stone-700 text-xs uppercase tracking-wider">
+                    <th class="py-3 px-4 font-semibold sticky left-0 bg-cream-100 z-10 min-w-[180px] border-r border-cream-200">Attribute / Cost</th>
+                    ${selectedItems.map(({ info }) => `
+                      <th class="py-3 px-3.5 font-semibold text-right min-w-[145px]">
+                        <button type="button" onclick="switchTab('${info.id}')" class="hover:underline text-forest-800 cursor-pointer text-right">
+                          ${escapeHtml(info.shortName)}
+                        </button>
+                      </th>
+                    `).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-cream-200">
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-stone-700 sticky left-0 bg-white z-10 border-r border-cream-200">Area</td>
+                    ${selectedItems.map(({ info }) => `<td class="py-3 px-3.5 text-right text-stone-700">${escapeHtml(info.area)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-stone-700 sticky left-0 bg-white z-10 border-r border-cream-200">Care Continuum</td>
+                    ${selectedItems.map(({ info }) => `<td class="py-3 px-3.5 text-right text-stone-700 text-xs">${escapeHtml(info.careLevels)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-stone-700 sticky left-0 bg-white z-10 border-r border-cream-200">Area Political Climate</td>
+                    ${selectedItems.map(({ info }) => `<td class="py-3 px-3.5 text-right text-stone-600 text-xs">${escapeHtml(info.politicalClimate)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-stone-700 sticky left-0 bg-white z-10 border-r border-cream-200">Unit Type Quoted</td>
+                    ${selectedItems.map(({ price }) => `<td class="py-3 px-3.5 text-right text-stone-800">${price.unitType ? escapeHtml(price.unitType) : '<span class="text-stone-400">—</span>'}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-stone-700 sticky left-0 bg-white z-10 border-r border-cream-200">Base Monthly Rent</td>
+                    ${selectedItems.map(({ price }) => `<td class="py-3 px-3.5 text-right text-stone-800">${price.baseRent ? formatCurrency(price.baseRent) : '<span class="text-stone-400">—</span>'}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-stone-700 sticky left-0 bg-white z-10 border-r border-cream-200">Second-Person Fee</td>
+                    ${selectedItems.map(({ price }) => `<td class="py-3 px-3.5 text-right text-stone-800">${price.secondPersonFee ? formatCurrency(price.secondPersonFee) : '<span class="text-stone-400">—</span>'}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-stone-700 sticky left-0 bg-white z-10 border-r border-cream-200">Care / Other Monthly</td>
+                    ${selectedItems.map(({ price }) => {
+                      const extra = price.careAddon + price.otherMonthly;
+                      return `<td class="py-3 px-3.5 text-right text-stone-800">${extra ? formatCurrency(extra) : '<span class="text-stone-400">—</span>'}</td>`;
+                    }).join('')}
+                  </tr>
+                  <tr class="bg-forest-50/70 font-semibold">
+                    <td class="py-3.5 px-4 text-forest-800 sticky left-0 bg-forest-50 z-10 border-r border-forest-100">Est. Total Monthly</td>
+                    ${selectedItems.map(({ price }) => `
+                      <td class="py-3.5 px-3.5 text-right text-forest-800">
+                        ${price.hasData ? formatCurrency(price.monthlyTotal) + '/mo' : '<span class="text-stone-400 font-normal text-xs">—</span>'}
+                      </td>
+                    `).join('')}
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-stone-700 sticky left-0 bg-white z-10 border-r border-cream-200">Move-In / Buy-In Fee</td>
+                    ${selectedItems.map(({ price }) => `<td class="py-3 px-3.5 text-right text-stone-800">${price.moveInFee ? formatCurrency(price.moveInFee) : '<span class="text-stone-400">—</span>'}</td>`).join('')}
+                  </tr>
+                  <tr class="bg-cream-50 font-semibold">
+                    <td class="py-3.5 px-4 text-stone-900 sticky left-0 bg-cream-50 z-10 border-r border-cream-200">Year 1 Total</td>
+                    ${selectedItems.map(({ price }) => `<td class="py-3.5 px-3.5 text-right text-stone-900">${price.hasData ? formatCurrency(price.year1Total) : '<span class="text-stone-400 font-normal text-xs">—</span>'}</td>`).join('')}
+                  </tr>
+                  <tr class="bg-forest-50/40 font-bold">
+                    <td class="py-3.5 px-4 text-forest-800 sticky left-0 bg-forest-50 z-10 border-r border-forest-100">Projected 3-Year Total</td>
+                    ${selectedItems.map(({ price }) => `<td class="py-3.5 px-3.5 text-right text-forest-800">${price.hasData ? formatCurrency(price.year3Total) : '<span class="text-stone-400 font-normal text-xs">—</span>'}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 font-medium text-stone-700 align-top sticky left-0 bg-white z-10 border-r border-cream-200">Included in Base Rate</td>
+                    ${selectedItems.map(({ cState }) => {
+                      const incList = INCLUDED_AMENITIES.filter(a => cState.pricing && cState.pricing.included && cState.pricing.included[a.id]);
+                      return `
+                        <td class="py-3.5 px-3.5 text-right align-top">
+                          ${incList.length > 0
+                            ? `<div class="flex flex-wrap justify-end gap-1">${incList.map(a => `<span class="px-1.5 py-0.5 rounded bg-forest-50 text-forest-800 border border-forest-200 text-[10px] font-medium">${escapeHtml(a.label)}</span>`).join('')}</div>`
+                            : '<span class="text-stone-400 text-xs">—</span>'}
+                        </td>
+                      `;
+                    }).join('')}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Category Ratings Table -->
+          <section class="bg-white rounded-2xl border border-cream-300 shadow-sm overflow-hidden print-break-inside-avoid">
+            <div class="p-5 border-b border-cream-200">
+              <h3 class="font-serif text-lg font-semibold text-stone-900">Category Star Ratings</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+                <thead>
+                  <tr class="bg-cream-100 text-stone-600 text-xs uppercase tracking-wider">
+                    <th class="py-3 px-4 font-semibold sticky left-0 bg-cream-100 z-10 min-w-[180px] border-r border-cream-200">Category</th>
+                    ${selectedItems.map(({ info }) => `
+                      <th class="py-3 px-3 font-semibold text-center min-w-[125px]">${escapeHtml(info.shortName)}</th>
+                    `).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-cream-200">
+                  ${[
+                    ...SHARED_CATEGORIES.map(c => ({ id: c.id, title: c.title })),
+                    { id: 'specific', title: 'Facility-Specific Fit' }
+                  ].map(cat => {
+                    const starStr = (n) => n
+                      ? `<span class="text-amberwarm-400 font-bold">${'★'.repeat(n)}</span><span class="text-stone-300">${'★'.repeat(5 - n)}</span>`
+                      : '<span class="text-stone-400 text-xs">—</span>';
+                    return `
+                      <tr>
+                        <td class="py-3.5 px-4 font-medium text-stone-800 sticky left-0 bg-white z-10 border-r border-cream-200">${escapeHtml(cat.title)}</td>
+                        ${selectedItems.map(({ cState }) => `
+                          <td class="py-3.5 px-3 text-center whitespace-nowrap">${starStr(cState.ratings[cat.id] || 0)}</td>
+                        `).join('')}
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Gut Check Summary (Shows communities with recorded gut checks) -->
+          <section class="space-y-3">
+            <h3 class="font-serif text-lg font-semibold text-stone-900 px-1">Post-Tour Gut Checks</h3>
+            ${itemsWithGutCheck.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-cream-300 p-5 text-sm text-stone-500 italic">
+                No post-tour gut checks recorded yet. Open any community tab to jot down pros, concerns, and your parents' reactions.
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                ${itemsWithGutCheck.map(({ info, cState }) => `
+                  <div class="bg-white rounded-2xl border border-cream-300 shadow-sm p-5 space-y-3.5 print-break-inside-avoid">
+                    <h4 class="font-serif text-lg font-semibold text-forest-800 border-b border-cream-200 pb-2">
+                      ${escapeHtml(info.name)}
+                    </h4>
+                    <div>
+                      <div class="text-xs font-bold uppercase tracking-wider text-forest-700 mb-1">Top Pros</div>
+                      <p class="text-sm text-stone-700 whitespace-pre-line">${cState.gutCheck.pros ? escapeHtml(cState.gutCheck.pros) : '<span class="text-stone-400 italic">None recorded.</span>'}</p>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold uppercase tracking-wider text-red-700 mb-1">Concerns / Red Flags</div>
+                      <p class="text-sm text-stone-700 whitespace-pre-line">${cState.gutCheck.cons ? escapeHtml(cState.gutCheck.cons) : '<span class="text-stone-400 italic">None recorded.</span>'}</p>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Mom &amp; Dad's Reaction</div>
+                      <p class="text-sm text-stone-700 whitespace-pre-line">${cState.gutCheck.parentsReaction ? escapeHtml(cState.gutCheck.parentsReaction) : '<span class="text-stone-400 italic">None recorded.</span>'}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </section>
+
+          <!-- Recorded Question Notes (Shows communities with notes) -->
+          <section class="space-y-3">
+            <h3 class="font-serif text-lg font-semibold text-stone-900 px-1">Recorded Tour Notes</h3>
+            ${itemsWithNotes.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-cream-300 p-5 text-sm text-stone-500 italic">
+                No question notes recorded yet. Tap "+ Add Note" on any question during a tour and it will appear here for easy comparison.
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                ${itemsWithNotes.map(({ info, notes }) => `
+                  <div class="bg-white rounded-2xl border border-cream-300 shadow-sm p-5 print-break-inside-avoid">
+                    <h4 class="font-serif text-lg font-semibold text-stone-900 border-b border-cream-200 pb-2 mb-3">
+                      ${escapeHtml(info.name)} (${notes.length})
+                    </h4>
+                    <div class="space-y-3">
+                      ${notes.map(item => `
+                        <div class="bg-cream-50 rounded-xl p-3 border border-cream-200">
+                          <div class="text-[11px] font-semibold uppercase tracking-wider text-forest-700 mb-0.5">${escapeHtml(item.category)}</div>
+                          <div class="text-xs font-medium text-stone-600 mb-1.5">${escapeHtml(item.question)}</div>
+                          <div class="text-sm text-stone-900 whitespace-pre-line">${escapeHtml(item.note)}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (state.activeTab === 'compare') {
+        root.innerHTML = renderComparisonView();
+      } else {
+        root.innerHTML = renderCommunityView(state.activeTab);
+      }
+    }
+
+    // Initial render on load
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
